@@ -179,3 +179,22 @@ steps you can take.
 - Keep Secrets Secret
 - Trust Only Trustworthy Channels
 - Separate Data from Control
+
+# Reusing External Software
+> rever esse tópico
+
+you normally reuse lots of other software. This may include an operating system, a container runtime, frameworks, libraries, extensions, plug-ins, themes, and so on. 
+
+- An OSS project that has earned an OpenSSF Best Practices badge
+- An OSS project with multiple contributors active within the past year
+
+If you download and install a subverted version of reused software, that could lead to serious security issues. To reduce the risk, you need to make sure you get the correct version of the software and install it in a trustworthy way.
+
+1. Check for common misleading name changes. It is easy to switch between dash (–) and underscore (_). One (1) and lowercase L (l) look similar, as do zero (0) and capital O (O).
+2.  Check how popular the package is. Generally, the more popular version is the correct version.
+3. Check the package release date. The older one is often the legitimate version
+4. Download directly from the main site or a redistribution site you trust
+5. Use https: (TLS) to download the software instead of http
+6. Consider downloading the software, but waiting a few days before installing, after verifying that nothing has changed.
+7. Avoid using pipe-to-shell commands (e.g., curl … | sh) to download and install software.
+
