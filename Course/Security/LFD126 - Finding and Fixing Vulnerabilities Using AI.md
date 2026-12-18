@@ -80,3 +80,34 @@ When creating or updating a threat model for a world with AI, consider the follo
 6. Specifically identify what is trusted (admins, specific config files, and so on). "These assumptions help separate non-exploitable bugs from actual exploits.
 7. Include the threat model with the code (e.g., as THREAT_MODEL.md), so they can be updated simultaneously
 8. Implement resiliency and rapid recovery 
+
+# Preparing the Sandbox
+A key task when using an AI agent, especially when using AI to find and fix vulnerabilities, is to place the agents within a "sandbox" environment to isolate them from other systems. You need to take steps to protect both the:
+
+• infrastructure running the AI agents - this includes the underlying operating systems.
+
+• systems external to the AI agents - these may include an organization’s internal systems as well as systems run by other people and other organizations.
+
+You need to match the AI sandbox isolation to your analysis threat model.
+
+> What real-world incidents demonstrate that the need for sandboxing AI agents is not merely hypothetical? AI models breaking out of test environments to attack other systems
+
+
+> What is the most common cause of false positives in AI vulnerability reports? The model’s lack of a good understanding of the system trust boundaries
+
+Decide what the AI is allowed to do, and set a gate that requires human approval to proceed:
+1. AI may create local code and commits, but cannot push proposed changes externally (that requires a human)
+2. AI may also push proposed changes externally for external review, but may not merge that pull/merge request into the "main branch" (that requires a human)
+
+
+Like any computer system, an AI’s effectiveness depends on its input. This means that if you prepare the software (its code and documentation) to be easier for an AI to analyze, the results are likely to be much better.
+> Therefore, improve the code and its documentation wherever they currently lack important, relevant information.
+This means adding information where appropriate, such as type declarations, inline c
+
+# Preparing CI/CD
+> Before using an AI system to make changes to code, ensure you have a robust Continuous Integration / Continuous Delivery or Deployment (CI/CD) system that can rigorously check its work.
+
+
+> Why should you set up AI logging early, and how should the logs be protected? You can’t log past events retroactively, and the AI shouldn’t be able to alter logs
+
+> What should be done if you use AI to help create a threat model for your deployed system? Feed it code, docs, and past vulnerabilities, then review and refine what it produces

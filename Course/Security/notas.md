@@ -29,12 +29,18 @@ When creating or updating a threat model for a world with AI, consider the follo
 
 > What is the most common cause of false positives in AI vulnerability reports? The model’s lack of a good understanding of the system trust boundaries
 
-# Preparing the Sandbox
-A key task when using an AI agent, especially when using AI to find and fix vulnerabilities, is to place the agents within a "sandbox" environment to isolate them from other systems. You need to take steps to protect both the:
-
-• infrastructure running the AI agents - this includes the underlying operating systems.
-
-• systems external to the AI agents - these may include an organization’s internal systems as well as systems run by other people and other organizations.
+Decide what the AI is allowed to do, and set a gate that requires human approval to proceed:
+1. AI may create local code and commits, but cannot push proposed changes externally (that requires a human)
+2. AI may also push proposed changes externally for external review, but may not merge that pull/merge request into the "main branch" (that requires a human)
 
 
-You need to match the AI sandbox isolation to your analysis threat model.
+Like any computer system, an AI’s effectiveness depends on its input. This means that if you prepare the software (its code and documentation) to be easier for an AI to analyze, the results are likely to be much better.
+> Therefore, improve the code and its documentation wherever they currently lack important, relevant information.
+This means adding information where appropriate, such as type declarations, inline comments, documentation, and relevant specifications
+
+
+*Include an “AGENTS.md” file that describes the project for agents*
+
+> Claude: https://claude.com/resources/articles/using-llms-to-secure-source-code
+
+> mozilla: https://hacks.mozilla.org/2026/05/behind-the-scenes-hardening-firefox/
